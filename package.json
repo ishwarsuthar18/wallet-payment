@@ -5,8 +5,6 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    // yha dev ko exp ke liye 
-    //"dev": "nodemon server.js",
     "dev": "nodemon -r dotenv/config --experimental-json-modules src/index.js",
     "start": "node server.js"
   },

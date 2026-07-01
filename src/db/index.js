@@ -10,7 +10,7 @@ const connectDB=async()=>{
          mongoose.connect(process.env.MONGODB_URI, { dbName: process.env.DB_NAME })
          console.log("MONGODB CONNECTED SUCCESSFULLY")
     }catch(err){
-          console.log("ERROR CONNECTIONG TO MONGODB")
+          console.log("ERROR CONNECTIONG TO MONGODB!!!")
           process.exit(1)// exit kr dete hai kyuki agar nahhi kiya to faltu me resources krab honge 
 
     }
