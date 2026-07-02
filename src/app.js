@@ -11,7 +11,9 @@ app.use(cors({
 }))
 // express.json ki vjh se hi data ko read kiya jayega 
 
-app.use(express.json())
+app.use(express.json({
+    //limit:16KB,
+}))
 
 app.use("/api/v1/auth",authrouter)
 
