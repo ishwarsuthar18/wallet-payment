@@ -42,6 +42,7 @@ const sendemail=async(to,subject,text,html)=>{
 
 
 async function sendregistrationemail(username,email){
+    console.log("SENDING REGISTRATION EMAIL TO:", email);
     const subject="WELCOME TO WALLET PAYMENT";
     const text=`Hi ${username},\n\nThank you for registering with us. We are excited to have you on board!\n\nBest regards,\nWallet Payment Team`;
     const html=`<p>Hi ${username},</p><p>Thank you for registering with us. We are excited to have you on board!</p><p>Best regards,<br>Wallet Payment Team</p>`;

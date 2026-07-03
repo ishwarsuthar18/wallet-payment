@@ -1,9 +1,9 @@
 // it is for controllers
 import { asyncHandler } from "../utilis/asyncHandler.js";
-import User from  "../models/user.model.js";
+import {User} from  "../models/user.model.js";
 import {Apierror} from "../utilis/Apierror.js"
-import {Apiresponse} from "../utilis/Apiresponse.js"
-import {sendregistrationemail} from "../sevices/email.services.js"
+import {ApiResponse} from "../utilis/Apiresponse.js"
+import {sendregistrationemail} from "../services/email.services.js"
 
 
 // helper function hai to asynchandler nahi lgana hai 
@@ -23,12 +23,13 @@ const generateAccessRefreshToken=async(userid)=>{
 
 
 
-const registeruser= asyncHandler(async()=>{
-     const[email,name,password]=req.body;
+const registeruser= asyncHandler(async(req,res)=>{
+   console.log("req.body",req.body)
+     const{email,name,password}=req.body;
      if(!email||!name||!password){
         throw new Apierror(400,"PLEASE PROVIDE ALL VALUE")
-     }
-     const isexists=User.findOne({
+     }//await lagana boht jaruri hai 
+     const isexists= await User.findOne({
         email:email,
      })
      if(isexists){
@@ -41,11 +42,11 @@ const registeruser= asyncHandler(async()=>{
         new Apiresponse(400,"ERROR WHILE REGISTERING USER ")
      }
      
-
-     return res.status(200).json(
-        new Apiresponse(200,"USER REGISTRED SUCCEESSFULLY ")
-     )
      await sendregistrationemail(newuser.name,newuser.email)
+     return res.status(200).json(
+        new ApiResponse(200,"USER REGISTRED SUCCEESSFULLY ")
+     )
+     
 
 })//done
 
@@ -84,7 +85,7 @@ const loginuser= asyncHandler(async()=>{
    .Cookie("AccessToken",AccessToken,options)
    .Cookie("RefreshToken",RefreshToken,options)
    .json(
-      new Apiresponse(200,{user:newuser},"USER LOGGED IN SUCCESSFULLY")
+      new ApiResponse(200,{user:newuser},"USER LOGGED IN SUCCESSFULLY")
    )
 
 })//done

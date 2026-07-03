@@ -5,5 +5,5 @@ class ApiResponse{
         this.message=message
     }
 }
-export {Apiresponse}
+export {ApiResponse}
 //will use in controllers

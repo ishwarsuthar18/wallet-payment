@@ -31,11 +31,11 @@ const userSchema=new mongoose.Schema({
 
 userSchema.pre("save",async function (next){
    if(!this.isModified("password")){
-    return next();
+    //return next();
    }
    const hash=await bcrypt.hash(this.password,10)
    this.password=hash
-   return next();
+   //return next();
 })
 
 // next  userschema me ek method dal dete hai jo kya krega ki compare krega kisko password ko 
@@ -47,14 +47,14 @@ userSchema.method.isPasswordCorrect= async function(password){
 // access token generate krne katime aa gya hai
 userSchema.method.generateAccessToken=function() {
     // is bar only id se hi bnayenge 
-    return jwt.sign({_id=this._id},process.env.ACCESS_TOKEN_SECRET,{expiresIn:process.env.ACCESS_TOKEN_LIMIT})
+    return jwt.sign({_id:this._id},process.env.ACCESS_TOKEN_SECRET,{expiresIn:process.env.ACCESS_TOKEN_LIMIT})
 }
 
 userSchema.method.generateRefreshToken=function(){
     //isme bhi id ka hi use krenge 
-    return jwt.sign({_id=this._id},process.env.REFRESH_TOKEN_SECRET,{expiresIn:process.env.REFRESH_TOKEN_LIMIT})
+    return jwt.sign({_id:this._id},process.env.REFRESH_TOKEN_SECRET,{expiresIn:process.env.REFRESH_TOKEN_LIMIT})
 }
 // abhi sirf return kr dete hai 
 
 
-export default User=mongoose.model("User",userSchema)
+export const User=mongoose.model("User",userSchema)
