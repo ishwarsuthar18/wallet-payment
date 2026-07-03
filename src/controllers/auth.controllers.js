@@ -2,6 +2,8 @@
 import { asyncHandler } from "../utilis/asyncHandler.js";
 import User from  "../models/user.model.js";
 import {Apierror} from "../utilis/Apierror.js"
+import {Apiresponse} from "../utilis/Apiresponse.js"
+import {sendregistrationemail} from "../sevices/email.services.js"
 
 
 // helper function hai to asynchandler nahi lgana hai 
@@ -38,10 +40,12 @@ const registeruser= asyncHandler(async()=>{
      if(!newuser){
         new Apiresponse(400,"ERROR WHILE REGISTERING USER ")
      }
+     
 
      return res.status(200).json(
         new Apiresponse(200,"USER REGISTRED SUCCEESSFULLY ")
      )
+     await sendregistrationemail(newuser.name,newuser.email)
 
 })//done
 
@@ -49,7 +53,7 @@ const registeruser= asyncHandler(async()=>{
 
 const loginuser= asyncHandler(async()=>{
    // login only by the email not name dont want name 
-   const [email,password]=req.body
+   const {email,password}=req.body
    if(!email||!password){
       //console.log("PLEASE ENTER EMAIL AND PASSWORD")
       throw new Apierror(300,"PLEASE ENTER EMAIL AND PASSWORD")
@@ -86,9 +90,15 @@ const loginuser= asyncHandler(async()=>{
 })//done
 
 
+const  logoutuser=asyncHandler(async()=>{
+
+})
+
+
 
 //const 
 
 export{
     registeruser,
+    loginuser,
 }
