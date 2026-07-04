@@ -1,6 +1,7 @@
 import express from 'express';
-import authrouter from './routes/auth.routes.js';
+
 import cors from 'cors';
+
 
 const app=express();
 
@@ -16,7 +17,21 @@ app.use(express.json(
 ));
 app.use(express.urlencoded({extended:true}));
 
+
+
+
+//routes==>
+import authrouter from './routes/auth.routes.js';
+import accoutrouter from './routes/account.routes.js'
+
+
+
+
+
+//use routes==>
 app.use("/api/v1/auth",authrouter)
+app.use("/api/v1/accounts",accountsrouter)
+
 
 
 export {app}
