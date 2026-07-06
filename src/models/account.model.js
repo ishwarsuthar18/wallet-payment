@@ -11,11 +11,11 @@ const accoutschema=new mongoose.Schema({
         enum:{
             values:["ACTIVE","FROZEN","CLOSED"],
             message:"status can be either active ,frozen or closed",
-
+            default:"ACTIVE",
         }
     },
     currency:{
-        type:String,
+        type:String, 
         required:[true,"Currency is required for creating an account"],
         default:"INR"
     }
