@@ -8,11 +8,13 @@ const accoutschema=new mongoose.Schema({
         index:true,
     },
     status:{
+        type:String,
         enum:{
             values:["ACTIVE","FROZEN","CLOSED"],
             message:"status can be either active ,frozen or closed",
-            default:"ACTIVE",
-        }
+            
+        },
+        default:"ACTIVE",
     },
     currency:{
         type:String, 

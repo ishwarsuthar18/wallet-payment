@@ -22,7 +22,6 @@ const generateAccessRefreshToken=async(userid)=>{
 
 
 
-
 const registeruser= asyncHandler(async(req,res)=>{
    console.log("req.body",req.body)
      const{email,name,password}=req.body;
@@ -89,6 +88,7 @@ const loginuser= asyncHandler(async()=>{
    )
 
 })//done
+
 
 
 const  logoutuser=asyncHandler(async()=>{
