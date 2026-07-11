@@ -36,10 +36,14 @@ const preventledgermodification=()=>{
 }
 // ye isiliye hai ki koi in function ko call krke kuch change nhi kr skta
 ledgerschema.pre('findOneAndUpdate',preventledgermodification)
-ledgerschema.pre('updateone',preventledgermodification)
-ledgerschema.pre('deleteone',preventledgermodification)
+ledgerschema.pre('updateOne',preventledgermodification)
+ledgerschema.pre('deleteOne',preventledgermodification)
 ledgerschema.pre('remove',preventledgermodification)
 ledgerschema.pre('deleteMany',preventledgermodification)
+ledgerschema.pre('updateMany',preventledgermodification)
+ledgerschema.pre('findOneAndDelete',preventledgermodification)
+ledgerschema.pre('findOneAndReplace',preventledgermodification)
+
 // or bhi kuch operation hai lekin abhi itne hi likhe hai 
 
 export const ledger=mongoose.model("ledger",ledgerschema);
