@@ -38,4 +38,4 @@ const transactionschema= new mongoose.Schema({
     }
 },{timestamps:true})
 
-export const transaction=mongoose.model("transaction",transactionschema)
+export const transactionmodel=mongoose.model("transactionmodel",transactionschema)
