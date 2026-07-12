@@ -23,7 +23,7 @@ const ledgerschema=new mongoose.Schema({
     type:{
         type:String,
         enum:{
-            values:["debit","credit"],
+            values:["DEBIT","CREDIT"],
             message:"type can be either debit or credit"
         },
         required:[true,"ledger type is required "],

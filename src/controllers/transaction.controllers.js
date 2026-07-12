@@ -58,4 +58,17 @@ const createtransaction = asyncHandler(async (req, res) => {
         }
     }
 
+    if(fromuserAccount.status!=="ACTIVE"||touseraccount.status!=="ACTIVE"){
+        throw new Apierror(400,"both from_account and to_account should be active")
+    }
+
+    // step-4 kya ? derive sender balance from ledger??
+    //ye to account me predefine hi krna pdega
+
+
+    const balance =await fromuseraccount.getbalance();
+
+    if(balance<ammount){
+        throw new Apierror(400,`insufficiant balance ,current balance is ${balance}`)
+    }
 })
