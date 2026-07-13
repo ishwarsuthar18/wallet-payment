@@ -121,8 +121,15 @@ const createtransaction = asyncHandler(async (req, res) => {
     )
 
 })
+
+
+// inme sbou phle payment krne vaste bna leo ek function
+const createintialfundstransaction=asyncHandler(async(req,res)=>{
+    // to be continue................ thats it for today
+})
 export {
     createtransaction,
+    createintialfundstransaction,
 }
 
 

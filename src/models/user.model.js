@@ -24,6 +24,12 @@ const userSchema=new mongoose.Schema({
     name:{
         type:String,
         required:[true,"name is required for creating an account"]
+    },
+    systemuser:{
+        type:Boolean,
+        default:false,
+        immutable:true,
+        select:false
     }
 },{timestamps:true})
 
