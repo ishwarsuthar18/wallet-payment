@@ -23,6 +23,8 @@ app.use(express.urlencoded({extended:true}));
 //routes==>
 import authrouter from './routes/auth.routes.js';
 import accoutrouter from './routes/account.routes.js'
+import transactionroute from './routes/transaction.route.js';//import this and 
+
 
 
 
@@ -31,6 +33,7 @@ import accoutrouter from './routes/account.routes.js'
 //use routes==>
 app.use("/api/v1/auth",authrouter)
 app.use("/api/v1/accounts",accountsrouter)
+app.use("/api/v1/transaction",transactionroute)
 
 
 

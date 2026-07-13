@@ -1,8 +1,11 @@
-import { Apierror } from "../utilis/Apierror";
-import { asyncHandler } from "../utilis/asyncHandler";
+import { Apierror } from "../utilis/Apierror.js";
+import { asyncHandler } from "../utilis/asyncHandler.js";
 import { Account } from "../models/account.model.js";
 import { transactionmodel } from "../models/transaction.model.js"
-import { ApiResponse } from "../utilis/Apiresponse";
+import { ApiResponse } from "../utilis/Apiresponse.js";
+import mongoose from "mongoose";
+import { ledgermodel} from "../models/ledger.model.js";
+import { sendtransectionemail } from "../services/email.services.js";
 
 /*steps of createtransaction
 *create req and check
@@ -71,4 +74,55 @@ const createtransaction = asyncHandler(async (req, res) => {
     if(balance<ammount){
         throw new Apierror(400,`insufficiant balance ,current balance is ${balance}`)
     }
+     
+
+    //step5->>create transacion(pending)
+    // isme session ka special rule hai session sbko ek treat krta hai 
+
+
+    const session=await mongoose.startSession();
+    session.startTransaction();
+
+    const  transaction=await transactionmodel.create({
+        fromAccount,
+        toAccount,
+        ammout,
+        idempotencykey,
+        status:"PENDING",
+    },{session})
+    
+    const debitledgerentry=await ledgermodel.create({
+        account:fromAccount,
+        ammount:ammount,
+        transaction:transaction._id,
+        type:"DEBIT"//type ko model me define me kiya tha na vahi hai kuch nya nahi hai idhar its
+
+    },{session})
+
+    const creditledgerentry=await ledgermodel.create({
+        account:toAccount,
+        ammount:ammount,
+        transaction:transaction._id,
+        type:"CREDIT"//type ko model me define me kiya tha na vahi hai kuch nya nahi hai idhar its
+
+    },{session})
+
+
+    transaction.status="COMPLETED";
+    await transaction.save({session})
+
+    session.endSession()
+    // 14 july
+    await sendtransectionemail(req.user.email,req.user.name,ammount,toAccount);
+
+    return res.status(200)
+    .json(
+        new ApiResponse(200,transaction,"Transaction completed ,successfully ")
+    )
+
 })
+export {
+    createtransaction,
+}
+
+

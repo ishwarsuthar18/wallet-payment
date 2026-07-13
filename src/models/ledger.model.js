@@ -46,4 +46,4 @@ ledgerschema.pre('findOneAndReplace',preventledgermodification)
 
 // or bhi kuch operation hai lekin abhi itne hi likhe hai 
 
-export const ledger=mongoose.model("ledger",ledgerschema);
+export const ledgermodel=mongoose.model("ledgermodel",ledgerschema);

@@ -49,6 +49,20 @@ async function sendregistrationemail(username,email){
     await sendemail(email, subject, text, html);
 }
 
+const sendtransectionemail=async(useremail,name,ammount,toaccount)=>{
+    console.log("sending transaction email😀")
+    const subject ="Money Trasfer successful";
+    const text=`hi ${name}  money trasfer successful 
+         details----
+         ammount:${ammount};
+         to :${toaccount},
+          regards`
+    const html=`<p> hi ${name},</p> <p>Money transfer successful</p>`;
+    await sendemail(useremail,subject,text,html);
+
+}
+
 export{
-    sendregistrationemail
+    sendregistrationemail,
+    sendtransectionemail,
 };

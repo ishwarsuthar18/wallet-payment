@@ -1,10 +1,13 @@
 import { Router } from "express";
 import {
     authmiddleware,
-    authnmiddleware
 }from "../middleware/auth.middleware.js"
+import { createtransaction } from "../controllers/transaction.controllers.js";
 
 const transactionroute=Router();
 
 
-transactionroute.route("/").post(authmiddleware,)
+transactionroute.route("/").post(authmiddleware,createtransaction)
+
+
+export default transactionroute;
