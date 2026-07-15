@@ -29,6 +29,9 @@ const authmiddleware=async(req,res,next)=>{
 }
 
 
+// ok just for testing
+
+
 const authsystemusermiddleware=async(req,res,next)=>{
   const token=req.cookies.token||req.headers.authorization?.split(" ")
     [ 1 ]
