@@ -1,14 +1,14 @@
-import account from "../model/account.routes.js"
+import {Account} from "../models/account.model.js"
 import { asyncHandler } from "../utilis/asyncHandler.js"
 import { Apierror } from "../utilis/Apierror.js";
 import { ApiResponse } from "../utilis/Apiresponse.js";
 
 
-const createAccountcontroller=asyncHandler((req,res)=>{
+const createAccountcontroller=asyncHandler(async (req,res)=>{
 
 const user=req.user();
 
-const Account=await account.create({
+const Account=await Account.create({
   user:user._id,
 })
 

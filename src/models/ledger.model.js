@@ -9,7 +9,7 @@ const ledgerschema=new mongoose.Schema({
         immutable:true// no changeable 
     },
     ammount:{
-        type:number,
+        type:Number,
         required:[true,"need ammount for creating a ledger entry "],
         immutable:true,//change nahi hoga
     },

@@ -1,6 +1,5 @@
 import { User } from "../models/user.model.js";
-import jwt from "jasonwebtoken"
-;
+import jwt from "jsonwebtoken";
 import { Apierror } from "../utilis/Apierror.js";
 
 const authmiddleware=async(req,res,next)=>{

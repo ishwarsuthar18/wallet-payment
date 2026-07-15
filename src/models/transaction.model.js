@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { Account } from './account.model';
+import { Account } from './account.model.js';
 
 const transactionschema= new mongoose.Schema({
     fromAccount:{
@@ -15,7 +15,7 @@ const transactionschema= new mongoose.Schema({
         index:true
     },
     status:{
-        type:string,
+        type:String,
         enum:{
             values:["PENDING","COMPLETED","FAILED","REVERSED"],
             message:"status can be either pending ,completed ,failed or reversed",

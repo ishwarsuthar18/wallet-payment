@@ -1,10 +1,11 @@
-import mongoose from 'mongooose';
-import { ledger } from './ledger.model.js';
+import mongoose from 'mongoose';
+import { ledgermodel } from './ledger.model.js';
+import{User}from './user.model.js'
 
-const accoutschema = new mongoose.Schema({
+const accountschema = new mongoose.Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,
-        ref: user,
+        ref: User,
         reuired: [true, "ACCOUNT MUST ME ASSOCIATED WITH USER"],
         index: true,
     },
@@ -24,13 +25,13 @@ const accoutschema = new mongoose.Schema({
     }
 }, { timestamps: true });
 
-accoutschema.index({ user: 1, status: 1 })
+accountschema.index({ user: 1, status: 1 })
 
 
 //isme addregation pipeline hai to dekh lena dhyan se 
 
-accoutschema.methods.getbalance = async () => {
-    const balancedata = await ledger.aggregate([
+accountschema.methods.getbalance = async () => {
+    const balancedata = await ledgermodel.aggregate([
         { $match: { account: this.id } },
         {
             $group: {
