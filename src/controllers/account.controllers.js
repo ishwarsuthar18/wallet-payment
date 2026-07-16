@@ -21,6 +21,17 @@ res.status(201).json(
 
 
 })
+
+
+const getuseraccountscontroller=asyncHandler(async(req,res)=>{
+     const accounts=await accountModel.find(
+          {user:req.user._id}
+     );
+     res.status(200).json(
+          new ApiResponse(200,accounts,"accounts fatch successfully ")
+     )
+})
 export{
      createAccountcontroller,
+     getuseraccountscontroller
 }

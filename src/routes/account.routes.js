@@ -3,7 +3,8 @@ import {
     authmiddleware
 } from "../middleware/auth.middleware.js"
 import {
-    createAccountcontroller
+    createAccountcontroller,
+    getuseraccountscontroller
 } from '../controllers/account.controllers.js'
 
 const accountrouter=express.Router();
@@ -17,5 +18,11 @@ const accountrouter=express.Router();
 
 accountrouter.route("/").post(authmiddleware,createAccountcontroller)
 
+
+/**
+ * get->api/v1/accounts/
+ * 
+ */
+ accountrouter.route("/").post(authmiddleware,getuseraccountscontroller)
 
 export default accountrouter;
