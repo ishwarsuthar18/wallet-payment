@@ -15,8 +15,7 @@ const accountrouter=express.Router();
  * create new account
  * protected route 
  * 
- */
-
+ */ 
 accountrouter.route("/").post(authmiddleware,createAccountcontroller)
 
 
