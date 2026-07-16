@@ -29,6 +29,7 @@ accountschema.index({ user: 1, status: 1 })
 
 
 //isme addregation pipeline hai to dekh lena dhyan se 
+// or inhe smj e leje 
 
 accountschema.methods.getbalance = async () => {
     const balancedata = await ledgermodel.aggregate([
