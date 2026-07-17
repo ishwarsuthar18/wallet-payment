@@ -5,8 +5,9 @@ import connectDB from './src/db/index.js';
 
 //as dot env ko sbse phle config krwate hai to usko sbse phle config krwa dete hai 
 dotenv.config({
-     path: "/.env"
+     path: "./.env"
 })
+console.log(process.env.MONGODB_URI)
 
 connectDB()
 .then(()=>{

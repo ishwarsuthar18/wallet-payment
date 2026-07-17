@@ -4,6 +4,7 @@ import {User} from  "../models/user.model.js";
 import {Apierror} from "../utilis/Apierror.js"
 import {ApiResponse} from "../utilis/Apiresponse.js"
 import {sendregistrationemail} from "../services/email.services.js"
+import { tokenblacklistmodel } from "../models/blacklist.model.js";
 
 
 // helper function hai to asynchandler nahi lgana hai 
@@ -91,7 +92,22 @@ const loginuser= asyncHandler(async()=>{
 
 
 
-const  logoutuser=asyncHandler(async()=>{
+const logoutuser=asyncHandler(async()=>{
+    const token=req.Cookies.token||req.headers.authorization?.split(" ")[ 1 ] 
+
+    if(!token){
+      return res.status(200).json(
+         new Apiresponse(200,"user logged out already")
+      )
+    }
+    res.cookie("token","");
+
+    await tokenblacklistmodel.create({
+      token:token
+    })
+    res.status(200).json(
+      new Apiresponse(200,"user logged out succesfully")
+    )
 
 })
 
@@ -102,4 +118,5 @@ const  logoutuser=asyncHandler(async()=>{
 export{
     registeruser,
     loginuser,
+    logoutuser,
 }

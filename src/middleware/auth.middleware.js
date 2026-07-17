@@ -1,6 +1,8 @@
 import { User } from "../models/user.model.js";
 import jwt from "jsonwebtoken";
 import { Apierror } from "../utilis/Apierror.js";
+import { tokenblacklistmodel } from "../models/blacklist.model.js";
+import { ApiResponse } from "../utilis/Apiresponse.js";
 
 const authmiddleware=async(req,res,next)=>{
     const token=req.cookies.token||req.headers.authorization?.split(" ")
@@ -8,6 +10,14 @@ const authmiddleware=async(req,res,next)=>{
 
     if(!token){
         throw new Apierror(401,"unathorized access ,token is missing")
+    }
+
+    const isblacklsited=await tokenblacklistmodel.findOne({
+        token
+    })
+
+    if(isblacklsited){
+        throw new Apierror(401,"unauthorised access,token is invalid")
     }
 
     try{
