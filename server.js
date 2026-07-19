@@ -18,5 +18,6 @@ connectDB()
 })
 }).catch((err)=>{
    console.log("ERROR WHILE CONNECTIONG TO MONGODB ")
+   console.log(err.stack)
 }
 )

@@ -1,5 +1,7 @@
 // in this file we will create a connection to the database and export it for use in other files
+import { setServers } from "node:dns/promises";
 
+setServers(["1.1.1.1", "8.8.8.8"]);
 
 import mongoose from 'mongoose';
 //import { connect } from 'node:http2';
